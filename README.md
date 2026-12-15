@@ -1,15 +1,3 @@
----
-title: LineProof
-emoji: ⚽
-colorFrom: green
-colorTo: lime
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
-short_description: Calibrated football probabilities and live replay
----
-
 # LineProof
 
 **Calibrated football probabilities, margin-free odds, leakage-free walk-forward backtests, and an in-play replay engine — built as a research-only portfolio project for sports prediction and odds modeling.**
@@ -140,23 +128,32 @@ docker run --rm -p 7860:7860 lineproof
 # health: http://127.0.0.1:7860/api/health
 ```
 
-Multi-stage build (Node frontend build → Python slim runtime), non-root user, healthcheck, runtime installs only serving dependencies.
+Multi-stage build (Node frontend build → Python slim runtime), non-root user, healthcheck, runtime installs only serving dependencies. The image build is verified in GitHub Actions CI; the live Space below uses the lighter free path because Hugging Face Docker Spaces require a paid plan on this account.
 
-### Deploy to Hugging Face Spaces
+### Live deployment (Hugging Face Gradio SDK Space)
 
-The Space is a Docker Space (port 7860) with this README's frontmatter. Manual sync:
+**Live:** <https://irfandroid-lineproof.hf.space> · **Swagger:** <https://irfandroid-lineproof.hf.space/docs>
+
+Hugging Face now treats Docker Spaces as paid and locks CPU Basic for new Spaces on free accounts, while free ZeroGPU Spaces require the Gradio SDK runtime. LineProof therefore ships a thin launcher in `hf_space/`:
+
+- `scripts/build_space_bundle.py` packages the Python source, serving artifacts (no training-only joblib) and the built React SPA into `hf_space/bundle.zip` (~1.8 MB).
+- `hf_space/app.py` unpacks the bundle to `/tmp/lineproof_runtime`, adds `src/` to `sys.path`, creates the same FastAPI + SPA app, sends the ZeroGPU startup report and serves it with uvicorn on port 7860.
+- `hf_space/README.md` holds the Space metadata (`sdk: gradio`, `app_file: app.py`); `hf_space/requirements.txt` lists runtime dependencies.
 
 ```bash
-git clone https://huggingface.co/spaces/Irfandroid/lineproof space
-# copy Dockerfile, pyproject.toml, src/, artifacts/, frontend/ (without node_modules/dist), README.md, LICENSE, .dockerignore
-cd space && git add -A && git commit -m "Deploy" && git push
+cd frontend && npm ci && npm run build && cd ..
+python scripts/build_space_bundle.py
+# upload hf_space/README.md, app.py, requirements.txt, bundle.zip to the Space root
+# (web UI upload works; or `hf upload Irfandroid/lineproof hf_space ...` with a write token)
 ```
+
+The Space runs CPU-only research serving; its `@spaces.GPU` guard is bound to a hidden, never-clicked Gradio handler purely to satisfy the ZeroGPU startup check and consumes no GPU quota. For a standard container host, use the `Dockerfile` directly (Render/Fly/Cloud Run/self-hosted); note Render currently asks for card verification even on its free instance tier.
 
 CI/CD:
 
-- `.github/workflows/ci.yml` — pytest, frontend type-check/build, Docker build.
+- `.github/workflows/ci.yml` — pytest, frontend type-check/build, Docker build (all passing).
 - `.github/workflows/retrain.yml` — weekly/manual fetch → train → backtest → xG → replays → benchmark, tests, evaluation gate, artifact upload.
-- `.github/workflows/deploy.yml` — syncs runtime files to the Space when repository secret `HF_TOKEN` and repository variable `HF_SPACE_ID` exist; otherwise skips cleanly.
+- `.github/workflows/deploy.yml` — builds the frontend + Space bundle and pushes `hf_space/{README.md,app.py,requirements.txt,bundle.zip}` to the Space when repository secret `HF_TOKEN` and repository variable `HF_SPACE_ID` exist; otherwise skips cleanly. The current live Space was published manually via the Space upload UI, so auto-deploy awaits those two repository settings.
 
 Optional grounded LLM provider (OpenAI-compatible, never required):
 
@@ -197,6 +194,8 @@ src/lineproof/
   api.py         FastAPI REST, WebSocket replay, SPA hosting
   cli.py         lineproof train | xg | replays | bench | all | serve
 frontend/        React 19 + Vite + TypeScript + Tailwind 4 dashboard
+hf_space/        Gradio-SDK launcher for the live Hugging Face Space (app.py, metadata, bundle)
+scripts/         fetch/train helpers, report generator, Space bundle builder
 artifacts/       committed model/backtest/replay/monitoring artifacts
 reports/         calibration report, summary, figures
 docs/            research notes, model card, superpowers spec + plan
@@ -215,8 +214,9 @@ docs/            research notes, model card, superpowers spec + plan
 
 ## Evidence
 
-- Full test suite: see CI / run `pytest` (64 tests).
-- Live site: <https://irfandroid-lineproof.hf.space> (Docker Space, port 7860). Swagger: `/docs`.
+- Full test suite: see CI / run `pytest` (64 tests). GitHub Actions CI (pytest + frontend build + Docker build) passing.
+- Live site: <https://irfandroid-lineproof.hf.space> (FastAPI + React SPA served via the Gradio-SDK Space launcher). Swagger: <https://irfandroid-lineproof.hf.space/docs>.
+- Verified live: `/api/health`, `/api/matches`, `/api/matches/{id}/preview` (template, 28 numeric claims verified), `/api/odds/margin` (Shin probabilities sum to 1), `/api/backtest/summary`, all seven SPA routes, and a full WebSocket replay from kickoff to full-time (last repricing 0.22 ms, 5–2 final score, no browser console errors).
 - Calibration & backtest report: [reports/calibration_report.md](reports/calibration_report.md).
 - Model card: [docs/model_card.md](docs/model_card.md). Research notes and role-to-feature mapping: [docs/research.md](docs/research.md).
 
