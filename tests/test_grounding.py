@@ -99,6 +99,12 @@ def test_verifier_rejects_hallucinated_number_fake_citation_and_banned_claim():
     empty = {"headline": "x", "paragraphs": []}
     assert verify_preview(empty, facts)["valid"] is False
 
+    bad_headline = json.loads(json.dumps(preview))
+    bad_headline["headline"] = "Home win probability 99%"
+    report = verify_preview(bad_headline, facts)
+    assert report["valid"] is False
+    assert any("headline" in e.lower() and "numeric" in e.lower() for e in report["errors"])
+
 
 class FakeProvider:
     def __init__(self, payload=None, exc=None):
@@ -151,3 +157,34 @@ def test_generate_preview_using_provider_and_fallback_on_hallucination():
 
     not_json = generate_preview(sample_match(), provider=FakeProvider(payload="not json at all"))
     assert not_json["generator"] == "template_fallback"
+
+
+def test_verifier_handles_malformed_citation_types_without_crashing():
+    facts = build_facts(sample_match())
+    p0 = facts["model.1x2.home"]["display"]
+    malformed = {
+        "headline": "Model view",
+        "paragraphs": [{
+            "text": f"The model gives the home side {p0}.",
+            "fact_ids": [{"bad": "fact"}], "doc_ids": [["bad", "doc"]],
+        }],
+    }
+    report = verify_preview(malformed, facts)
+    assert report["valid"] is False
+    assert any("citation" in e for e in report["errors"])
+
+    fallback = generate_preview(sample_match(), provider=FakeProvider(payload=malformed))
+    assert fallback["generator"] == "template_fallback"
+    assert fallback["verification"]["valid"] is True
+    assert "fallback_reason" in fallback
+
+    headline_number = {
+        "headline": "Home win 99%",
+        "paragraphs": [{
+            "text": f"The model gives the home side {p0}.",
+            "fact_ids": ["model.1x2.home"], "doc_ids": ["how_probabilities"],
+        }],
+    }
+    fallback2 = generate_preview(sample_match(), provider=FakeProvider(payload=headline_number))
+    assert fallback2["generator"] == "template_fallback"
+    assert "headline" in fallback2["fallback_reason"].lower()

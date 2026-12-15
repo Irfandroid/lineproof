@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnec
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
 from .config import ARTIFACTS_DIR, FRONTEND_DIST, LEAGUES
@@ -90,8 +90,9 @@ class ArtifactStore:
         base = self.match_index[match_id]
         return enrich_match(base)
 
-    def preview(self, match_id: str, refresh: bool = False) -> dict:
-        if not refresh and match_id in self.preview_cache:
+    def preview(self, match_id: str) -> dict:
+        # Cached per match so a public GET never triggers repeated LLM spend.
+        if match_id in self.preview_cache:
             return self.preview_cache[match_id]
         record = self.match_index[match_id]
         preview = generate_preview(record, provider=provider_from_env())
@@ -144,16 +145,19 @@ def enrich_match(m: dict) -> dict:
 # Request schemas
 # ---------------------------------------------------------------------------
 class ConvertRequest(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     odds: float | str
     format: Literal["decimal", "fractional", "american"] = "decimal"
 
 
 class MarginRequest(BaseModel):
-    odds: list[float] = Field(min_length=2)
+    model_config = ConfigDict(allow_inf_nan=False)
+    odds: list[float] = Field(min_length=2, max_length=20)
     method: Literal["multiplicative", "power", "shin"] = "multiplicative"
 
 
 class EvRequest(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     probability: float = Field(ge=0.0, le=1.0)
     odds: float = Field(gt=1.0)
     stake: float = Field(default=1.0, gt=0.0)
@@ -162,6 +166,7 @@ class EvRequest(BaseModel):
 
 
 class SettleAhRequest(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     side: Literal["home", "away"]
     line: float
     home_goals: int = Field(ge=0)
@@ -270,10 +275,10 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
         return store.enriched_match(match_id)
 
     @app.get("/api/matches/{match_id}/preview", tags=["matches"])
-    def get_preview(match_id: str, refresh: bool = False) -> dict:
+    def get_preview(match_id: str) -> dict:
         if match_id not in store.match_index:
             raise HTTPException(status_code=404, detail="Match not found")
-        return store.preview(match_id, refresh=refresh)
+        return store.preview(match_id)
 
     # ---------------- odds tools ----------------
     @app.post("/api/odds/convert", tags=["odds"])
@@ -281,18 +286,18 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
         try:
             if req.format == "decimal":
                 decimal = float(req.odds)
-                if not math.isfinite(decimal) or decimal <= 1.0:
-                    raise ValueError("Decimal odds must be greater than 1.0")
             elif req.format == "fractional":
                 decimal = fractional_to_decimal(str(req.odds))
             else:
                 decimal = AmericanOdds(int(float(req.odds))).to_decimal()
+            if not math.isfinite(decimal) or decimal <= 1.0:
+                raise ValueError("Decimal odds must be finite and greater than 1.0")
             implied = implied_probability(decimal)
             return {
                 "decimal": round(decimal, 4), "fractional": decimal_to_fractional(decimal),
                 "american": decimal_to_american(decimal), "implied_probability": round(implied, 6),
             }
-        except (ValueError, TypeError) as exc:
+        except (ValueError, TypeError, OverflowError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @app.post("/api/odds/margin", tags=["odds"])
@@ -401,8 +406,14 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
         replay = store.replay_index.get(str(req.replay_id))
         if replay is None:
             raise HTTPException(status_code=404, detail="Replay not found")
+        now = time.time()
+        sessions = app.state.sessions
+        for stale in [sid for sid, item in sessions.items() if now - float(item.get("created", 0)) > 3600]:
+            sessions.pop(stale, None)
+        if len(sessions) >= 200:
+            raise HTTPException(status_code=429, detail="Too many live replay sessions; try again shortly.")
         session_id = uuid.uuid4().hex[:12]
-        app.state.sessions[session_id] = {"replay_id": str(req.replay_id), "speed": float(req.speed), "created": time.time()}
+        sessions[session_id] = {"replay_id": str(req.replay_id), "speed": float(req.speed), "created": now}
         return {
             "session_id": session_id, "ws_url": f"/ws/live/{session_id}", "replay_id": str(req.replay_id),
             "speed": float(req.speed), "home_team": replay["home_team"], "away_team": replay["away_team"],
@@ -460,16 +471,39 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
             elif action == "_disconnect":
                 state["closed"] = True
                 return
-            await ws.send_json({"type": "control", "paused": state["paused"], "speed": state["speed"]})
+            await ws.send_json({"type": "control", "control": {"paused": state["paused"], "speed": state["speed"]}})
 
-        # Build step map: every match minute 1..89 plus event times.
-        step_map: dict[float, list[dict]] = {float(m): [] for m in range(1, 90)}
-        for event in events:
-            if event["type"] == "kickoff":
+        # Build an ordered list of steps that preserves replay event order while
+        # inserting match-minute clock ticks. This keeps first-half stoppage events
+        # before half-time and second-half stoppage events before full-time.
+        steps: list[dict] = []
+        next_tick = 1
+        markers = {"half_time", "second_half", "full_time"}
+        for ev in events:
+            etype = ev["type"]
+            if etype == "kickoff":
                 continue
-            t = round(_event_time(event), 4)
-            step_map.setdefault(t, []).append(event)
-        ordered_times = sorted(step_map.keys())
+            raw_t = _event_time(ev)
+            if etype in ("half_time", "second_half"):
+                target = 45.0
+            elif etype == "full_time":
+                target = 90.0
+            else:
+                target = min(90.0, raw_t)
+            while next_tick < 90 and next_tick < target - 1e-9:
+                steps.append({"kind": "tick", "t": float(next_tick), "event": None, "raw_t": float(next_tick)})
+                next_tick += 1
+            steps.append({"kind": "event", "t": target, "event": ev, "raw_t": raw_t})
+            if etype in ("half_time", "second_half"):
+                next_tick = max(next_tick, 46)
+            elif etype not in markers:
+                next_tick = max(next_tick, int(math.floor(raw_t)) + 1)
+        if not any(e["type"] == "full_time" for e in events):
+            while next_tick < 90:
+                steps.append({"kind": "tick", "t": float(next_tick), "event": None, "raw_t": float(next_tick)})
+                next_tick += 1
+            steps.append({"kind": "event", "t": 90.0, "raw_t": 90.0,
+                          "event": {"minute": 90, "second": 0, "type": "full_time", "team": None, "player": None, "detail": None}})
 
         async def wait_until(target_time: float) -> bool:
             """Wait until engine clock reaches target_time; returns False if disconnected."""
@@ -491,33 +525,44 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
             return not state["closed"]
 
         try:
-            for target in ordered_times:
+            announced_finished = False
+            for step in steps:
                 if state["closed"]:
                     break
+                target = min(90.0, float(step["t"]))
                 if not await wait_until(target):
                     break
                 if state["closed"]:
                     break
-                at_events = step_map.get(target, [])
                 applied: list[dict] = []
-                # Advance clock unless a full_time event is being applied at 90.
-                has_full_time = any(e["type"] == "full_time" for e in at_events)
-                if not has_full_time and engine.status != "fulltime":
+                if step["kind"] == "tick":
                     engine.advance(target)
-                for ev in at_events:
-                    engine.apply_event(
-                        ev["type"], team=ev.get("team"), minute=ev["minute"], second=ev.get("second", 0),
-                        player=ev.get("player"), detail=ev.get("detail"),
-                    )
-                    applied.append(ev)
+                else:
+                    ev = step["event"]
+                    etype = ev["type"]
+                    if etype == "full_time":
+                        engine.apply_event(
+                            etype, team=ev.get("team"), minute=ev["minute"], second=ev.get("second", 0),
+                            player=ev.get("player"), detail=ev.get("detail"),
+                        )
+                    else:
+                        event_clock = min(90.0, float(step["raw_t"]))
+                        if engine.minute < event_clock - 1e-9:
+                            engine.advance(event_clock)
+                        engine.apply_event(
+                            etype, team=ev.get("team"), minute=ev["minute"], second=ev.get("second", 0),
+                            player=ev.get("player"), detail=ev.get("detail"),
+                        )
+                    applied = [ev]
                 payload = _tick_payload(engine, applied)
                 payload["control"] = {"speed": state["speed"], "paused": state["paused"], "max_speed": 120.0}
                 payload["clock_seconds"] = target * 60.0
                 await ws.send_json(payload)
                 if engine.status == "fulltime":
                     await ws.send_json({"type": "finished", **engine.snapshot(), "control": {"speed": state["speed"], "paused": state["paused"]}})
+                    announced_finished = True
                     break
-            else:
+            if not announced_finished:
                 await ws.send_json({"type": "finished", **engine.snapshot()})
         except WebSocketDisconnect:
             pass
@@ -525,6 +570,7 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
             state["closed"] = True
         finally:
             state["closed"] = True
+            app.state.sessions.pop(session_id, None)
             reader_task.cancel()
             try:
                 await ws.close()
@@ -537,10 +583,10 @@ def create_app(artifacts_dir: Path | None = None, frontend_dir: Path | None = No
         if full_path.startswith("api/") or full_path.startswith("ws/"):
             raise HTTPException(status_code=404, detail="Not found")
         if frontend.exists():
-            candidate = (frontend / full_path).resolve()
             try:
+                candidate = (frontend / full_path).resolve()
                 candidate.relative_to(frontend.resolve())
-            except ValueError:
+            except (ValueError, OSError):
                 raise HTTPException(status_code=404, detail="Not found")
             if full_path and candidate.is_file():
                 return FileResponse(candidate)

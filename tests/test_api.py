@@ -57,11 +57,15 @@ def test_odds_tools_endpoints():
     conv_am = client.post("/api/odds/convert", json={"odds": -200, "format": "american"})
     assert math.isclose(conv_am.json()["decimal"], 1.5)
     assert client.post("/api/odds/convert", json={"odds": 0.9}).status_code == 422
+    assert client.post("/api/odds/convert", json={"odds": "inf/1", "format": "fractional"}).status_code == 422
+    assert client.post("/api/odds/convert", json={"odds": "inf", "format": "american"}).status_code == 422
+    assert client.post("/api/odds/convert", json={"odds": 2.5, "format": "decimal"}).status_code == 200
 
     margin = client.post("/api/odds/margin", json={"odds": [2.1, 3.4, 3.6], "method": "shin"}).json()
     assert math.isclose(sum(margin["fair_probabilities"]), 1.0, abs_tol=1e-5)
     assert margin["margin"] > 0
     assert margin["fair_odds"][0] > 1.0
+    assert client.post("/api/odds/margin", json={"odds": [2.0] * 21, "method": "power"}).status_code == 422
 
     ev = client.post("/api/odds/ev", json={"probability": 0.55, "odds": 2.0, "bankroll": 1000, "kelly_fraction": 0.25}).json()
     assert math.isclose(ev["expected_value"], 0.1) and math.isclose(ev["kelly_stake"], 25.0)
@@ -117,14 +121,24 @@ def test_live_replays_sessions_and_websocket():
         ws.send_json({"action": "set_speed", "speed": 120})
         seen_types = set()
         finished = False
-        for _ in range(140):
+        ack = None
+        for _ in range(200):
             msg = ws.receive_json()
             seen_types.add(msg["type"])
+            if msg["type"] == "control":
+                ack = msg
+                continue
             if msg["type"] == "finished":
                 finished = True
                 assert msg["status"] == "fulltime"
+                assert msg["score"] == first["final_score"]
+                assert msg["score"] == detail["final_score"]
                 break
         assert finished and "finished" in seen_types
+        assert ack is not None and ack["control"]["speed"] == 120.0
+        assert ack["control"]["paused"] is False
+    # Finished/closed sessions are evicted so the public endpoint cannot leak memory.
+    assert sid not in client.app.state.sessions
 
 
 def test_spa_fallback_serves_index(tmp_path: Path):

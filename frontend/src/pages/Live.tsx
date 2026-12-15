@@ -108,17 +108,18 @@ export default function Live() {
             setMarkers((prev) => [
               ...prev,
               ...(msg.events ?? [])
-                .filter((e) => ["goal", "penalty_goal", "penalty_missed", "red_card"].includes(e.type) && e.minute < 90)
-                .map((e) => ({ minute: e.minute + e.second / 60, label: eventLabel(e) })),
+                .filter((e) => ["goal", "penalty_goal", "penalty_missed", "red_card"].includes(e.type))
+                .map((e) => ({ minute: Math.min(90, e.minute + e.second / 60), label: eventLabel(e) })),
             ]);
           }
         } else if (msg.type === "finished") {
           setTick(msg);
           setFinished(true);
           setPaused(true);
-        } else if (msg.type === "control" && msg.control) {
-          setPaused(msg.control.paused);
-          setSpeed(msg.control.speed);
+        } else if (msg.type === "control") {
+          const ctrl = (msg.control ?? msg) as { paused?: boolean; speed?: number };
+          if (typeof ctrl.paused === "boolean") setPaused(ctrl.paused);
+          if (typeof ctrl.speed === "number") setSpeed(ctrl.speed);
         }
       };
     } catch (err: any) {

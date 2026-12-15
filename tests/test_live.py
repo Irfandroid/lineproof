@@ -120,6 +120,24 @@ def test_half_time_second_half_and_full_time_are_consistent():
     assert e.advance(95)["status"] == "fulltime"
 
 
+def test_stoppage_time_event_applies_at_ninety_before_full_time():
+    e = engine()
+    e.apply_event("kickoff", minute=0)
+    e.apply_event("goal", team="home", minute=20)
+    e.apply_event("half_time", minute=45)
+    e.apply_event("second_half", minute=45)
+    # Reaching minute 90 must not finalize before the full_time event.
+    at_90 = e.advance(90)
+    assert at_90["status"] != "fulltime"
+    assert at_90["minute"] == 90.0
+    stoppage = e.apply_event("goal", team="away", minute=91, second=8)
+    assert stoppage["score"] == {"home": 1, "away": 1}
+    assert stoppage["minute"] == 90.0
+    ft = e.apply_event("full_time", minute=90)
+    assert ft["status"] == "fulltime"
+    assert ft["probabilities"]["draw"] == pytest.approx(1.0)
+
+
 def test_disallowed_goal_does_not_change_score_and_reopens():
     e = engine()
     e.apply_event("goal", team="home", minute=12)

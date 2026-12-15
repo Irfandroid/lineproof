@@ -32,7 +32,7 @@ def benchmark_inplay(replays: list[dict], params: dict, repeats: int = 3) -> dic
             for minute in range(1, 91):
                 if minute < 90 and engine.status != "fulltime":
                     engine.advance(minute)
-                while idx < len(events) and _event_time(events[idx]) <= minute + 1e-9:
+                while idx < len(events) and (_event_time(events[idx]) <= minute + 1e-9 or minute == 90):
                     ev = events[idx]
                     engine.apply_event(
                         ev["type"], team=ev.get("team"), minute=ev["minute"], second=ev.get("second", 0),

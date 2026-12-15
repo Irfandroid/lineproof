@@ -43,9 +43,7 @@ sys.path.insert(0, str(RUNTIME / "src"))
 os.environ.setdefault("LINEPROOF_ARTIFACTS_DIR", str(RUNTIME / "artifacts"))
 os.environ.setdefault("LINEPROOF_FRONTEND_DIST", str(RUNTIME / "frontend" / "dist"))
 
-from lineproof.api import create_app  # noqa: E402
-
-app = create_app()
+from lineproof.api import app  # noqa: E402  (module-level app is created once)
 
 # Free HF accounts can only create ZeroGPU Gradio Spaces (CPU basic is locked
 # behind PRO for new Spaces). ZeroGPU requires at least one @spaces.GPU function

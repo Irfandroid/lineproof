@@ -73,6 +73,7 @@ Rules:
 - Use only facts in the FACTS map. Every number in text must be copied exactly from a display value of a fact cited in that paragraph, and the fact id must be listed in fact_ids.
 - Cite at least one fact and at least one doc per paragraph. doc_ids must come from DOCS.
 - 2 to 4 paragraphs, maximum 120 words total.
+- The headline must contain no numbers at all.
 - Research framing only. Never give betting advice and never use words such as guaranteed, risk-free, sure win, lock, free money, bet now, or place a bet.
 - Do not mention dates, seasons, scores or any number that is not in cited facts."""
 
@@ -318,6 +319,10 @@ def verify_preview(preview: dict, facts: dict[str, dict]) -> dict:
         paragraphs = []
 
     all_text = [headline]
+    # Headlines carry no citation IDs, so any numeric claim there is unverifiable.
+    for token in _numbers_in(headline):
+        checked_numbers += 1
+        errors.append(f"numeric mismatch: headline contains unverified number {token:g}")
     for i, para in enumerate(paragraphs):
         if not isinstance(para, dict):
             errors.append(f"schema: paragraph {i} must be an object")
@@ -337,13 +342,13 @@ def verify_preview(preview: dict, facts: dict[str, dict]) -> dict:
             doc_ids = []
         allowed: list[float] = []
         for fid in fact_ids:
-            if fid not in facts:
-                errors.append(f"citation: unknown fact id {fid}")
+            if not isinstance(fid, str) or fid not in facts:
+                errors.append(f"citation: invalid or unknown fact id {fid!r}")
             else:
                 allowed.extend(_numbers_in_display(str(facts[fid]["display"])))
         for did in doc_ids:
-            if did not in DOC_INDEX:
-                errors.append(f"citation: unknown doc id {did}")
+            if not isinstance(did, str) or did not in DOC_INDEX:
+                errors.append(f"citation: invalid or unknown doc id {did!r}")
         for token in _numbers_in(text):
             checked_numbers += 1
             if not any(abs(token - a) <= 0.0051 for a in allowed):
@@ -427,7 +432,7 @@ def _finalize_llm(parsed: dict, facts: dict) -> dict:
                 if isinstance(para.get("doc_ids"), list):
                     doc_ids.extend(str(d) for d in para["doc_ids"])
                 if isinstance(para.get("fact_ids"), list):
-                    fact_ids.extend(str(f) for f in para["fact_ids"])
+                    fact_ids.extend(str(f) for f in para["fact_ids"] if isinstance(f, str))
     return {
         "headline": parsed.get("headline", ""),
         "paragraphs": paragraphs,
@@ -453,7 +458,10 @@ def generate_preview(match: dict, provider: Any | None = None, use_llm: bool | N
         result = deepcopy(template)
         result["generator"] = "template_fallback"
         result["fallback_reason"] = reason
-        result["verification"] = verify_preview(result, facts)
+        try:
+            result["verification"] = verify_preview(result, facts)
+        except Exception as exc:  # template should always verify; stay safe if it ever does not
+            result["verification"] = {"valid": False, "errors": [f"verification error: {exc}"], "checked_numbers": 0}
         result["rejected_generator"] = "llm"
         return result
 
@@ -465,8 +473,11 @@ def generate_preview(match: dict, provider: Any | None = None, use_llm: bool | N
         parsed = _parse_provider_output(raw)
     except Exception as exc:
         return fallback(f"invalid provider JSON: {exc}")
-    candidate = _finalize_llm(parsed, facts)
-    report = verify_preview(candidate, facts)
+    try:
+        candidate = _finalize_llm(parsed, facts)
+        report = verify_preview(candidate, facts)
+    except Exception as exc:
+        return fallback(f"verification error: {type(exc).__name__}: {exc}")
     if not report["valid"]:
         return fallback("verification failed: " + "; ".join(report["errors"]))
     candidate["verification"] = report

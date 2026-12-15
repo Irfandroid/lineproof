@@ -254,15 +254,14 @@ class InPlayEngine:
         if self.status == "fulltime":
             return self.snapshot()
         event_time = float(minute) + float(second) / 60.0
-        self.minute = float(min(self.minute if event_time < self.minute else event_time, 90.0))
-        if self.minute >= 90.0:
-            self.minute = 90.0
-            self.status = "fulltime"
-            self.suspended_until = None
-        elif (
+        self.minute = float(min(max(self.minute, event_time), 90.0))
+        # Full time is owned by the explicit full_time event so stoppage-time
+        # events can still be applied at the 90-minute mark before the whistle.
+        if (
             self.status == "suspended"
             and self.suspended_until is not None
             and self.minute >= self.suspended_until - 1e-9
+            and self.minute < 90.0
         ):
             self.status = "open"
             self.suspended_until = None

@@ -214,9 +214,9 @@ docs/            research notes, model card, superpowers spec + plan
 
 ## Evidence
 
-- Full test suite: see CI / run `pytest` (65 tests). GitHub Actions CI (pytest + frontend build + Docker build) passing.
+- Full test suite: see CI / run `pytest` (67 tests). GitHub Actions CI (pytest + frontend build + Docker build) passing.
 - Live site: <https://irfandroid-lineproof.hf.space> (FastAPI + React SPA served via the Gradio-SDK Space launcher). Swagger: <https://irfandroid-lineproof.hf.space/docs>.
-- Verified live: `/api/health`, `/api/matches`, `/api/matches/{id}/preview` (template, 28 numeric claims verified), `/api/odds/margin` (Shin probabilities sum to 1), `/api/backtest/summary`, all seven SPA routes, and a full WebSocket replay from kickoff to full-time (last repricing 0.22 ms, 5–2 final score, no browser console errors).
+- Verified live: `/api/health`, `/api/matches`, `/api/matches/{id}/preview` (template, 28 numeric claims verified), `/api/odds/margin` (Shin probabilities sum to 1), `/api/backtest/summary`, all seven SPA routes, and a full WebSocket replay from kickoff to full-time including stoppage-time goals (last repricing 0.15 ms, 5–2 final score, no browser console errors).
 - Calibration & backtest report: [reports/calibration_report.md](reports/calibration_report.md).
 - Model card: [docs/model_card.md](docs/model_card.md). Research notes and role-to-feature mapping: [docs/research.md](docs/research.md).
 
