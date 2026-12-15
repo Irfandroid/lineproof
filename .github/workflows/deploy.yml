@@ -1,0 +1,43 @@
+name: Deploy Hugging Face Space
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Hugging Face credentials
+        id: hf
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+        run: |
+          if [ -n "$HF_TOKEN" ] && [ -n "$HF_SPACE_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "HF_TOKEN secret or HF_SPACE_ID repository variable is not set; skipping Space deploy."
+          fi
+      - name: Sync runtime files to Space
+        if: steps.hf.outputs.enabled == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+        run: |
+          git clone --depth 1 "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_ID}" space
+          rsync -a --delete \
+            --exclude '.git' --exclude 'data' --exclude '.venv' --exclude 'tests' --exclude 'docs' \
+            --exclude 'scripts' --exclude '.github' --exclude '.superpowers' \
+            --exclude '.pytest_cache' --exclude '.pytest-tmp' --exclude '*.log' --exclude '*.egg-info' \
+            --exclude 'frontend/node_modules' --exclude 'frontend/dist' \
+            ./ space/
+          cd space
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "lineproof-deploy"
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy ${GITHUB_SHA::7}"
+          git push
