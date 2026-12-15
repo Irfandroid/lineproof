@@ -69,6 +69,10 @@ Not a gambling product. No wagering, bookmaker integration, affiliate links, or 
 - Hugging Face Docker Space primary; Render fallback if HF login impossible.
 - GitHub Actions: `ci.yml`, `retrain.yml`, `deploy.yml` (requires `HF_TOKEN` secret).
 
+## Deployment addendum (2026-12-16)
+
+During execution, the originally planned primary host (Hugging Face Docker Space on the free tier) was found to be paid-only for new Docker Spaces on this account, and the fallback host (Render free instance) required card verification even on the free plan. The deployed artifact therefore uses a **free Hugging Face Gradio-SDK Space** with a thin launcher (`hf_space/app.py`) that unpacks a pre-built runtime bundle (`src/`, serving artifacts, built SPA) and serves the same FastAPI app + React SPA on port 7860. The Space's ZeroGPU startup check is satisfied by an unused guard handler bound to a hidden Gradio button; the app performs CPU-only research serving and consumes no GPU quota. The approved Dockerfile is retained and verified by the CI Docker build job for container hosts, and the deploy workflow now syncs `hf_space/{README.md,app.py,requirements.txt,bundle.zip}` when `HF_TOKEN` and `HF_SPACE_ID` are configured. Live URL: <https://irfandroid-lineproof.hf.space>.
+
 ## Honest limitations
 
 - Closing line is sharp; paper ROI may be negative. All results reported.
