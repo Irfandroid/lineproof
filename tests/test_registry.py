@@ -27,3 +27,20 @@ def test_write_registry_marks_only_one_champion(tmp_path):
     champs = [m for m in data["models"] if m["status"] == "champion"]
     assert len(champs) == 1 and champs[0]["version"] == "v2"
     assert any(m["version"] == "v1" and m["status"] == "archived" for m in data["models"])
+
+
+def test_failed_revalidation_of_same_version_keeps_incumbent_champion(tmp_path):
+    idx = tmp_path / "registry" / "index.json"
+    original = {"version": "v1", "metrics": {"log_loss": 1.0078, "ece": 0.0208}, "artifact_sha256": "abc"}
+    write_registry(idx, original, status="champion")
+    failed = {
+        "version": "v1", "metrics": {"log_loss": 1.0079, "ece": 0.02}, "artifact_sha256": "new",
+        "gate": {"promote": False, "reasons": ["log_loss regressed"]},
+    }
+    data = write_registry(idx, failed, status="challenger")
+    champs = [m for m in data["models"] if m["status"] == "champion"]
+    assert len(champs) == 1
+    assert champs[0]["version"] == "v1"
+    assert champs[0]["artifact_sha256"] == "abc"
+    assert champs[0]["metrics"]["log_loss"] == 1.0078
+    assert champs[0]["last_revalidation"]["gate"]["promote"] is False

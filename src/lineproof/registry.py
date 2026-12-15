@@ -49,16 +49,29 @@ def write_registry(index_path: str | Path, candidate: dict, status: str = "champ
         data = json.loads(path.read_text(encoding="utf-8"))
     else:
         data = {"models": []}
-    models = [m for m in data.get("models", []) if m.get("version") != candidate.get("version")]
+    now = datetime.now(timezone.utc).isoformat()
+    existing_models = data.get("models", [])
+    existing_same = next((m for m in existing_models if m.get("version") == candidate.get("version")), None)
+    # A failed revalidation of the incumbent version must never demote the champion.
+    if status != "champion" and existing_same is not None and existing_same.get("status") == "champion":
+        existing_same["last_revalidation"] = {
+            "checked_at": now,
+            "metrics": candidate.get("metrics"),
+            "gate": candidate.get("gate"),
+        }
+        data["updated_at"] = now
+        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        return data
+    models = [m for m in existing_models if m.get("version") != candidate.get("version")]
     if status == "champion":
         for model in models:
             if model.get("status") == "champion":
                 model["status"] = "archived"
     entry = dict(candidate)
     entry["status"] = status
-    entry["registered_at"] = datetime.now(timezone.utc).isoformat()
+    entry["registered_at"] = now
     models.append(entry)
     data["models"] = models
-    data["updated_at"] = entry["registered_at"]
+    data["updated_at"] = now
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
