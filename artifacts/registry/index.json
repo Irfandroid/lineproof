@@ -1,0 +1,63 @@
+{
+  "models": [
+    {
+      "version": "lineproof-v1",
+      "metrics": {
+        "log_loss": 1.0077711634463238,
+        "ece": 0.0208200761185896
+      },
+      "metric_scope": "walk-forward test 2022-23..2024-25; 1X2 log loss vs market-matched rows, ECE all rows",
+      "artifact": "models/folds.joblib",
+      "artifact_sha256": "413b14a5f47a9f524d7126479468049b677a75cf128e66d4448afd03d8966b8f",
+      "folds": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "weights": {
+        "2022-23": {
+          "1x2": {
+            "dc": 0.7,
+            "logistic": 0.3,
+            "lgbm": 0.0
+          },
+          "ou25": {
+            "dc": 1.0,
+            "lgbm": 0.0
+          }
+        },
+        "2023-24": {
+          "1x2": {
+            "dc": 0.5,
+            "logistic": 0.5,
+            "lgbm": 0.0
+          },
+          "ou25": {
+            "dc": 0.6,
+            "lgbm": 0.4
+          }
+        },
+        "2024-25": {
+          "1x2": {
+            "dc": 0.0,
+            "logistic": 0.7,
+            "lgbm": 0.3
+          },
+          "ou25": {
+            "dc": 0.3,
+            "lgbm": 0.7
+          }
+        }
+      },
+      "gate": {
+        "promote": true,
+        "reasons": [
+          "no incumbent champion"
+        ]
+      },
+      "status": "champion",
+      "registered_at": "2026-12-15T12:46:25.965395+00:00"
+    }
+  ],
+  "updated_at": "2026-12-15T12:46:25.965395+00:00"
+}

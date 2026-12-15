@@ -1,0 +1,1585 @@
+[
+  {
+    "replay_id": "3837659",
+    "match_id": "f1-2022-23-20220813-paris-sg-montpellier",
+    "date": "2022-08-13",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Montpellier",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Montpellier",
+    "final_score": {
+      "home": 5,
+      "away": 2
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.8324,
+      "lambda_away": 0.8709,
+      "dc_rho": -0.0547,
+      "ah_line": -2.75,
+      "dc_probs": {
+        "home": 0.77453,
+        "draw": 0.14162,
+        "away": 0.08385,
+        "over25": 0.71506,
+        "under25": 0.28494,
+        "ah_home": 0.3685,
+        "ah_away": 0.6315
+      },
+      "champion_probs": {
+        "home": 0.76338,
+        "draw": 0.14707,
+        "away": 0.08955,
+        "over25": 0.6458,
+        "under25": 0.3542
+      },
+      "market_close": {
+        "close_1x2": [
+          1.07,
+          16.13,
+          33.14
+        ],
+        "close_1x2_probs": [
+          0.9102,
+          0.0604,
+          0.0294
+        ],
+        "open_1x2": [
+          1.1,
+          11.52,
+          25.32
+        ],
+        "close_ou25": null,
+        "close_ou25_probs": [
+          0.8213,
+          0.1787
+        ],
+        "open_ou25": null,
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "average_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1692.6,
+        "elo_away": 1456.3,
+        "glicko_home": 1705.7,
+        "glicko_away": 1492.2,
+        "form5_points_home": 1.88,
+        "form5_points_away": 1.01,
+        "form5_gf_home": 2.88,
+        "form5_ga_home": 1.13,
+        "form5_gf_away": 1.26,
+        "form5_ga_away": 2.01,
+        "rest_days_home": 7,
+        "rest_days_away": 6
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 23,
+        "second": 0,
+        "type": "penalty_missed",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 38,
+        "second": 30,
+        "type": "goal",
+        "team": "home",
+        "player": null,
+        "detail": "Own goal"
+      },
+      {
+        "minute": 42,
+        "second": 49,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 50,
+        "second": 29,
+        "type": "goal",
+        "team": "home",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": null
+      },
+      {
+        "minute": 57,
+        "second": 39,
+        "type": "goal",
+        "team": "away",
+        "player": "Wahbi Khazri",
+        "detail": null
+      },
+      {
+        "minute": 68,
+        "second": 14,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 86,
+        "second": 55,
+        "type": "goal",
+        "team": "home",
+        "player": "Renato J\u00fanior Luz Sanches",
+        "detail": null
+      },
+      {
+        "minute": 91,
+        "second": 8,
+        "type": "goal",
+        "team": "away",
+        "player": "Enzo Gianni Tchato Mbiayi",
+        "detail": null
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 7,
+      "red_cards": 0,
+      "penalties": 2,
+      "critical_events": 9
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 3.53,
+        "away": 0.811
+      },
+      "model_xg": {
+        "home": 3.245,
+        "away": 0.655
+      },
+      "n_shots": 27
+    },
+    "pre_match_champion": {
+      "home": 0.76338,
+      "draw": 0.14707,
+      "away": 0.08955,
+      "over25": 0.6458,
+      "under25": 0.3542
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 0,
+    "slug": "paris-sg-montpellier-2022-08-13"
+  },
+  {
+    "replay_id": "3837876",
+    "match_id": "f1-2022-23-20230219-paris-sg-lille",
+    "date": "2023-02-19",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Lille",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Lille",
+    "final_score": {
+      "home": 4,
+      "away": 3
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 1.2673,
+      "lambda_away": 0.8903,
+      "dc_rho": -0.0547,
+      "ah_line": -1.0,
+      "dc_probs": {
+        "home": 0.44402,
+        "draw": 0.30204,
+        "away": 0.25394,
+        "over25": 0.36591,
+        "under25": 0.63409,
+        "ah_home": 0.26931,
+        "ah_away": 0.73069
+      },
+      "champion_probs": {
+        "home": 0.43786,
+        "draw": 0.26486,
+        "away": 0.29729,
+        "over25": 0.43977,
+        "under25": 0.56023
+      },
+      "market_close": {
+        "close_1x2": [
+          1.71,
+          4.28,
+          4.82
+        ],
+        "close_1x2_probs": [
+          0.57,
+          0.2277,
+          0.2022
+        ],
+        "open_1x2": [
+          1.65,
+          4.33,
+          5.32
+        ],
+        "close_ou25": [
+          1.54,
+          2.61
+        ],
+        "close_ou25_probs": [
+          0.6289,
+          0.3711
+        ],
+        "open_ou25": [
+          1.64,
+          2.39
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1727.0,
+        "elo_away": 1620.6,
+        "glicko_home": 1733.8,
+        "glicko_away": 1597.3,
+        "form5_points_home": 1.38,
+        "form5_points_away": 1.76,
+        "form5_gf_home": 1.38,
+        "form5_ga_home": 1.38,
+        "form5_gf_away": 1.76,
+        "form5_ga_away": 0.88,
+        "rest_days_home": 8,
+        "rest_days_away": 7
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 10,
+        "second": 59,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 16,
+        "second": 6,
+        "type": "goal",
+        "team": "home",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": null
+      },
+      {
+        "minute": 23,
+        "second": 34,
+        "type": "goal",
+        "team": "away",
+        "player": "Bafod\u00e9 Diakit\u00e9",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 57,
+        "second": 19,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": "Jonathan David",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 68,
+        "second": 17,
+        "type": "goal",
+        "team": "away",
+        "player": "Jonathan Bamba",
+        "detail": null
+      },
+      {
+        "minute": 86,
+        "second": 23,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 94,
+        "second": 25,
+        "type": "goal",
+        "team": "home",
+        "player": "Lionel Andr\u00e9s Messi Cuccittini",
+        "detail": "Free Kick"
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 7,
+      "red_cards": 0,
+      "penalties": 1,
+      "critical_events": 8
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 1.255,
+        "away": 2.204
+      },
+      "model_xg": {
+        "home": 1.144,
+        "away": 1.88
+      },
+      "n_shots": 28
+    },
+    "pre_match_champion": {
+      "home": 0.43786,
+      "draw": 0.26486,
+      "away": 0.29729,
+      "over25": 0.43977,
+      "under25": 0.56023
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 1,
+    "slug": "paris-sg-lille-2023-02-19"
+  },
+  {
+    "replay_id": "3837771",
+    "match_id": "f1-2022-23-20221029-paris-sg-troyes",
+    "date": "2022-10-29",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Troyes",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Troyes",
+    "final_score": {
+      "home": 4,
+      "away": 3
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.254,
+      "lambda_away": 0.6725,
+      "dc_rho": -0.0547,
+      "ah_line": -2.75,
+      "dc_probs": {
+        "home": 0.72893,
+        "draw": 0.18018,
+        "away": 0.09089,
+        "over25": 0.56014,
+        "under25": 0.43986,
+        "ah_home": 0.27543,
+        "ah_away": 0.72457
+      },
+      "champion_probs": {
+        "home": 0.71902,
+        "draw": 0.17722,
+        "away": 0.10376,
+        "over25": 0.55273,
+        "under25": 0.44727
+      },
+      "market_close": {
+        "close_1x2": [
+          1.09,
+          13.5,
+          26.0
+        ],
+        "close_1x2_probs": [
+          0.8907,
+          0.0719,
+          0.0373
+        ],
+        "open_1x2": [
+          1.1,
+          11.96,
+          27.94
+        ],
+        "close_ou25": [
+          1.31,
+          3.36
+        ],
+        "close_ou25_probs": [
+          0.7195,
+          0.2805
+        ],
+        "open_ou25": [
+          1.31,
+          3.36
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1754.1,
+        "elo_away": 1466.3,
+        "glicko_home": 1759.3,
+        "glicko_away": 1446.7,
+        "form5_points_home": 2.13,
+        "form5_points_away": 1.26,
+        "form5_gf_home": 1.38,
+        "form5_ga_home": 0.63,
+        "form5_gf_away": 1.76,
+        "form5_ga_away": 1.63,
+        "rest_days_home": 8,
+        "rest_days_away": 6
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 2,
+        "second": 14,
+        "type": "goal",
+        "team": "away",
+        "player": "Mama Samba Bald\u00e9",
+        "detail": null
+      },
+      {
+        "minute": 23,
+        "second": 14,
+        "type": "goal",
+        "team": "home",
+        "player": "Carlos Soler Barrag\u00e1n",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 51,
+        "second": 25,
+        "type": "goal",
+        "team": "away",
+        "player": "Mama Samba Bald\u00e9",
+        "detail": null
+      },
+      {
+        "minute": 54,
+        "second": 46,
+        "type": "goal",
+        "team": "home",
+        "player": "Lionel Andr\u00e9s Messi Cuccittini",
+        "detail": null
+      },
+      {
+        "minute": 61,
+        "second": 32,
+        "type": "goal",
+        "team": "home",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": null
+      },
+      {
+        "minute": 76,
+        "second": 1,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 87,
+        "second": 3,
+        "type": "goal",
+        "team": "away",
+        "player": "Ante Palaversa",
+        "detail": null
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 7,
+      "red_cards": 0,
+      "penalties": 1,
+      "critical_events": 8
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 2.835,
+        "away": 1.721
+      },
+      "model_xg": {
+        "home": 2.201,
+        "away": 1.462
+      },
+      "n_shots": 36
+    },
+    "pre_match_champion": {
+      "home": 0.71902,
+      "draw": 0.17722,
+      "away": 0.10376,
+      "over25": 0.55273,
+      "under25": 0.44727
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 2,
+    "slug": "paris-sg-troyes-2022-10-29"
+  },
+  {
+    "replay_id": "3837662",
+    "match_id": "f1-2022-23-20220821-lille-paris-sg",
+    "date": "2022-08-21",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Lille",
+    "away_team": "Paris SG",
+    "statsbomb_home_team": "Lille",
+    "statsbomb_away_team": "Paris Saint-Germain",
+    "final_score": {
+      "home": 1,
+      "away": 7
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 0.9818,
+      "lambda_away": 1.1492,
+      "dc_rho": -0.0547,
+      "ah_line": 1.25,
+      "dc_probs": {
+        "home": 0.30226,
+        "draw": 0.31019,
+        "away": 0.38756,
+        "over25": 0.35874,
+        "under25": 0.64126,
+        "ah_home": 0.83443,
+        "ah_away": 0.16557
+      },
+      "champion_probs": {
+        "home": 0.28052,
+        "draw": 0.2989,
+        "away": 0.42058,
+        "over25": 0.4354,
+        "under25": 0.5646
+      },
+      "market_close": {
+        "close_1x2": [
+          7.62,
+          5.92,
+          1.38
+        ],
+        "close_1x2_probs": [
+          0.1281,
+          0.1648,
+          0.7071
+        ],
+        "open_1x2": [
+          6.49,
+          4.8,
+          1.51
+        ],
+        "close_ou25": [
+          1.46,
+          2.88
+        ],
+        "close_ou25_probs": [
+          0.6636,
+          0.3364
+        ],
+        "open_ou25": [
+          1.61,
+          2.44
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1573.8,
+        "elo_away": 1698.8,
+        "glicko_home": 1585.9,
+        "glicko_away": 1712.5,
+        "form5_points_home": 1.51,
+        "form5_points_away": 2.13,
+        "form5_gf_home": 1.88,
+        "form5_ga_home": 1.38,
+        "form5_gf_away": 3.13,
+        "form5_ga_away": 1.01,
+        "rest_days_home": 9,
+        "rest_days_away": 8
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 0,
+        "second": 7,
+        "type": "goal",
+        "team": "away",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 26,
+        "second": 59,
+        "type": "goal",
+        "team": "away",
+        "player": "Lionel Andr\u00e9s Messi Cuccittini",
+        "detail": null
+      },
+      {
+        "minute": 38,
+        "second": 14,
+        "type": "goal",
+        "team": "away",
+        "player": "Achraf Hakimi Mouh",
+        "detail": null
+      },
+      {
+        "minute": 42,
+        "second": 55,
+        "type": "goal",
+        "team": "away",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 51,
+        "second": 51,
+        "type": "goal",
+        "team": "away",
+        "player": "Neymar da Silva Santos Junior",
+        "detail": null
+      },
+      {
+        "minute": 53,
+        "second": 21,
+        "type": "goal",
+        "team": "home",
+        "player": "Jonathan Bamba",
+        "detail": null
+      },
+      {
+        "minute": 65,
+        "second": 49,
+        "type": "goal",
+        "team": "away",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 86,
+        "second": 35,
+        "type": "goal",
+        "team": "away",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 8,
+      "red_cards": 0,
+      "penalties": 0,
+      "critical_events": 8
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 1.974,
+        "away": 3.899
+      },
+      "model_xg": {
+        "home": 2.274,
+        "away": 2.511
+      },
+      "n_shots": 32
+    },
+    "pre_match_champion": {
+      "home": 0.28052,
+      "draw": 0.2989,
+      "away": 0.42058,
+      "over25": 0.4354,
+      "under25": 0.5646
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 3,
+    "slug": "lille-paris-sg-2022-08-21"
+  },
+  {
+    "replay_id": "3838017",
+    "match_id": "f1-2022-23-20230603-paris-sg-clermont",
+    "date": "2023-06-03",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Clermont",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Clermont Foot",
+    "final_score": {
+      "home": 2,
+      "away": 3
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.254,
+      "lambda_away": 0.6725,
+      "dc_rho": -0.0547,
+      "ah_line": -2.0,
+      "dc_probs": {
+        "home": 0.72893,
+        "draw": 0.18018,
+        "away": 0.09089,
+        "over25": 0.56014,
+        "under25": 0.43986,
+        "ah_home": 0.35282,
+        "ah_away": 0.64718
+      },
+      "champion_probs": {
+        "home": 0.70828,
+        "draw": 0.17784,
+        "away": 0.11388,
+        "over25": 0.55273,
+        "under25": 0.44727
+      },
+      "market_close": {
+        "close_1x2": [
+          1.32,
+          6.36,
+          8.09
+        ],
+        "close_1x2_probs": [
+          0.7295,
+          0.1514,
+          0.119
+        ],
+        "open_1x2": [
+          1.24,
+          7.09,
+          10.71
+        ],
+        "close_ou25": [
+          1.32,
+          3.37
+        ],
+        "close_ou25_probs": [
+          0.7186,
+          0.2814
+        ],
+        "open_ou25": null,
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1727.7,
+        "elo_away": 1508.1,
+        "glicko_home": 1727.4,
+        "glicko_away": 1503.4,
+        "form5_points_home": 1.76,
+        "form5_points_away": 1.76,
+        "form5_gf_home": 2.01,
+        "form5_ga_home": 1.26,
+        "form5_gf_away": 1.38,
+        "form5_ga_away": 1.01,
+        "rest_days_home": 7,
+        "rest_days_away": 7
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 15,
+        "second": 32,
+        "type": "goal",
+        "team": "home",
+        "player": "Sergio Ramos Garc\u00eda",
+        "detail": null
+      },
+      {
+        "minute": 20,
+        "second": 11,
+        "type": "penalty_goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 23,
+        "second": 49,
+        "type": "goal",
+        "team": "away",
+        "player": "Johan Gastien",
+        "detail": null
+      },
+      {
+        "minute": 36,
+        "second": 45,
+        "type": "penalty_missed",
+        "team": "away",
+        "player": "Grejohn Kyei",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 45,
+        "second": 37,
+        "type": "goal",
+        "team": "away",
+        "player": "Mehdi Zeffane",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 62,
+        "second": 24,
+        "type": "goal",
+        "team": "away",
+        "player": "Grejohn Kyei",
+        "detail": null
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 5,
+      "red_cards": 0,
+      "penalties": 2,
+      "critical_events": 7
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 2.018,
+        "away": 3.372
+      },
+      "model_xg": {
+        "home": 1.717,
+        "away": 3.395
+      },
+      "n_shots": 28
+    },
+    "pre_match_champion": {
+      "home": 0.70828,
+      "draw": 0.17784,
+      "away": 0.11388,
+      "over25": 0.55273,
+      "under25": 0.44727
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 4,
+    "slug": "paris-sg-clermont-2023-06-03"
+  },
+  {
+    "replay_id": "3837987",
+    "match_id": "f1-2022-23-20230513-paris-sg-ajaccio",
+    "date": "2023-05-13",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Ajaccio",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "AC Ajaccio",
+    "final_score": {
+      "home": 5,
+      "away": 0
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.254,
+      "lambda_away": 0.6725,
+      "dc_rho": -0.0547,
+      "ah_line": -2.5,
+      "dc_probs": {
+        "home": 0.72893,
+        "draw": 0.18018,
+        "away": 0.09089,
+        "over25": 0.56014,
+        "under25": 0.43986,
+        "ah_home": 0.27543,
+        "ah_away": 0.72457
+      },
+      "champion_probs": {
+        "home": 0.72334,
+        "draw": 0.17431,
+        "away": 0.10236,
+        "over25": 0.55273,
+        "under25": 0.44727
+      },
+      "market_close": {
+        "close_1x2": [
+          1.1,
+          12.22,
+          28.46
+        ],
+        "close_1x2_probs": [
+          0.886,
+          0.0798,
+          0.0342
+        ],
+        "open_1x2": [
+          1.12,
+          10.55,
+          24.63
+        ],
+        "close_ou25": [
+          1.36,
+          3.17
+        ],
+        "close_ou25_probs": [
+          0.6998,
+          0.3002
+        ],
+        "open_ou25": [
+          1.4,
+          3.01
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1724.6,
+        "elo_away": 1341.5,
+        "glicko_home": 1727.0,
+        "glicko_away": 1307.4,
+        "form5_points_home": 2.01,
+        "form5_points_away": 0.76,
+        "form5_gf_home": 1.88,
+        "form5_ga_home": 1.26,
+        "form5_gf_away": 0.63,
+        "form5_ga_away": 1.63,
+        "rest_days_home": 6,
+        "rest_days_away": 6
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 21,
+        "second": 19,
+        "type": "goal",
+        "team": "home",
+        "player": "Fabi\u00e1n Ruiz Pe\u00f1a",
+        "detail": null
+      },
+      {
+        "minute": 32,
+        "second": 7,
+        "type": "goal",
+        "team": "home",
+        "player": "Achraf Hakimi Mouh",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 46,
+        "second": 21,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 53,
+        "second": 18,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 72,
+        "second": 43,
+        "type": "goal",
+        "team": "home",
+        "player": null,
+        "detail": "Own goal"
+      },
+      {
+        "minute": 76,
+        "second": 55,
+        "type": "red_card",
+        "team": "home",
+        "player": "Achraf Hakimi Mouh",
+        "detail": "Red Card"
+      },
+      {
+        "minute": 79,
+        "second": 36,
+        "type": "red_card",
+        "team": "away",
+        "player": "Thomas Mangani",
+        "detail": "Red Card"
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 5,
+      "red_cards": 2,
+      "penalties": 0,
+      "critical_events": 7
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 2.142,
+        "away": 0.303
+      },
+      "model_xg": {
+        "home": 1.939,
+        "away": 0.338
+      },
+      "n_shots": 23
+    },
+    "pre_match_champion": {
+      "home": 0.72334,
+      "draw": 0.17431,
+      "away": 0.10236,
+      "over25": 0.55273,
+      "under25": 0.44727
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 5,
+    "slug": "paris-sg-ajaccio-2023-05-13"
+  },
+  {
+    "replay_id": "3837947",
+    "match_id": "f1-2022-23-20230415-paris-sg-lens",
+    "date": "2023-04-15",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Lens",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Lens",
+    "final_score": {
+      "home": 3,
+      "away": 1
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.5852,
+      "lambda_away": 0.8374,
+      "dc_rho": -0.0547,
+      "ah_line": -0.75,
+      "dc_probs": {
+        "home": 0.74552,
+        "draw": 0.15979,
+        "away": 0.09469,
+        "over25": 0.66458,
+        "under25": 0.33542,
+        "ah_home": 0.74552,
+        "ah_away": 0.25448
+      },
+      "champion_probs": {
+        "home": 0.74579,
+        "draw": 0.15041,
+        "away": 0.1038,
+        "over25": 0.61424,
+        "under25": 0.38576
+      },
+      "market_close": {
+        "close_1x2": [
+          1.76,
+          4.19,
+          4.57
+        ],
+        "close_1x2_probs": [
+          0.554,
+          0.2327,
+          0.2133
+        ],
+        "open_1x2": [
+          1.72,
+          4.28,
+          4.64
+        ],
+        "close_ou25": [
+          1.63,
+          2.42
+        ],
+        "close_ou25_probs": [
+          0.5975,
+          0.4025
+        ],
+        "open_ou25": [
+          1.61,
+          2.42
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1734.4,
+        "elo_away": 1665.9,
+        "glicko_home": 1731.7,
+        "glicko_away": 1645.4,
+        "form5_points_home": 1.63,
+        "form5_points_away": 2.13,
+        "form5_gf_home": 1.51,
+        "form5_ga_home": 1.26,
+        "form5_gf_away": 1.88,
+        "form5_ga_away": 0.76,
+        "rest_days_home": 7,
+        "rest_days_away": 8
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 18,
+        "second": 20,
+        "type": "red_card",
+        "team": "away",
+        "player": "Salis Abdul Samed",
+        "detail": "Red Card"
+      },
+      {
+        "minute": 30,
+        "second": 43,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 36,
+        "second": 38,
+        "type": "goal",
+        "team": "home",
+        "player": "Vitor Machado Ferreira",
+        "detail": null
+      },
+      {
+        "minute": 39,
+        "second": 51,
+        "type": "goal",
+        "team": "home",
+        "player": "Lionel Andr\u00e9s Messi Cuccittini",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 59,
+        "second": 25,
+        "type": "penalty_goal",
+        "team": "away",
+        "player": "Przemys\u0142aw Frankowski",
+        "detail": "Penalty"
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 4,
+      "red_cards": 1,
+      "penalties": 1,
+      "critical_events": 6
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 1.5,
+        "away": 1.715
+      },
+      "model_xg": {
+        "home": 1.294,
+        "away": 1.786
+      },
+      "n_shots": 29
+    },
+    "pre_match_champion": {
+      "home": 0.74579,
+      "draw": 0.15041,
+      "away": 0.1038,
+      "over25": 0.61424,
+      "under25": 0.38576
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 6,
+    "slug": "paris-sg-lens-2023-04-15"
+  },
+  {
+    "replay_id": "3837896",
+    "match_id": "f1-2022-23-20230304-paris-sg-nantes",
+    "date": "2023-03-04",
+    "competition": "Ligue 1 2022/23",
+    "season": "2022-23",
+    "home_team": "Paris SG",
+    "away_team": "Nantes",
+    "statsbomb_home_team": "Paris Saint-Germain",
+    "statsbomb_away_team": "Nantes",
+    "final_score": {
+      "home": 4,
+      "away": 2
+    },
+    "minute": 0,
+    "baseline": {
+      "lambda_home": 2.4718,
+      "lambda_away": 0.7099,
+      "dc_rho": -0.0547,
+      "ah_line": -1.5,
+      "dc_probs": {
+        "home": 0.75603,
+        "draw": 0.16127,
+        "away": 0.0827,
+        "over25": 0.61624,
+        "under25": 0.38376,
+        "ah_home": 0.53681,
+        "ah_away": 0.46319
+      },
+      "champion_probs": {
+        "home": 0.7405,
+        "draw": 0.15023,
+        "away": 0.10928,
+        "over25": 0.58533,
+        "under25": 0.41467
+      },
+      "market_close": {
+        "close_1x2": [
+          1.27,
+          5.97,
+          12.77
+        ],
+        "close_1x2_probs": [
+          0.7621,
+          0.1621,
+          0.0758
+        ],
+        "open_1x2": [
+          1.33,
+          5.89,
+          9.22
+        ],
+        "close_ou25": [
+          1.55,
+          2.47
+        ],
+        "close_ou25_probs": [
+          0.6144,
+          0.3856
+        ],
+        "open_ou25": [
+          1.56,
+          2.55
+        ],
+        "source_1x2": "pinnacle_close",
+        "source_ou25": "pinnacle_close",
+        "source_ah": "pinnacle_close"
+      },
+      "ratings": {
+        "elo_home": 1752.8,
+        "elo_away": 1511.0,
+        "glicko_home": 1749.1,
+        "glicko_away": 1493.2,
+        "form5_points_home": 2.01,
+        "form5_points_away": 1.26,
+        "form5_gf_home": 2.13,
+        "form5_ga_home": 1.51,
+        "form5_gf_away": 1.01,
+        "form5_ga_away": 1.26,
+        "rest_days_home": 6,
+        "rest_days_away": 6
+      }
+    },
+    "events": [
+      {
+        "minute": 0,
+        "second": 0,
+        "type": "kickoff",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 11,
+        "second": 51,
+        "type": "goal",
+        "team": "home",
+        "player": "Lionel Andr\u00e9s Messi Cuccittini",
+        "detail": null
+      },
+      {
+        "minute": 16,
+        "second": 23,
+        "type": "goal",
+        "team": "home",
+        "player": null,
+        "detail": "Own goal"
+      },
+      {
+        "minute": 30,
+        "second": 5,
+        "type": "goal",
+        "team": "away",
+        "player": "Ludovic Blas",
+        "detail": null
+      },
+      {
+        "minute": 37,
+        "second": 12,
+        "type": "goal",
+        "team": "away",
+        "player": "Ignatius Kpene Ganago",
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "half_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 45,
+        "second": 0,
+        "type": "second_half",
+        "team": null,
+        "player": null,
+        "detail": null
+      },
+      {
+        "minute": 59,
+        "second": 8,
+        "type": "goal",
+        "team": "home",
+        "player": "Danilo Lu\u00eds H\u00e9lio Pereira",
+        "detail": null
+      },
+      {
+        "minute": 91,
+        "second": 32,
+        "type": "goal",
+        "team": "home",
+        "player": "Kylian Mbapp\u00e9 Lottin",
+        "detail": null
+      },
+      {
+        "minute": 90,
+        "second": 0,
+        "type": "full_time",
+        "team": null,
+        "player": null,
+        "detail": null
+      }
+    ],
+    "counts": {
+      "goals": 6,
+      "red_cards": 0,
+      "penalties": 0,
+      "critical_events": 6
+    },
+    "xg": {
+      "statsbomb_xg": {
+        "home": 1.472,
+        "away": 0.408
+      },
+      "model_xg": {
+        "home": 1.617,
+        "away": 0.392
+      },
+      "n_shots": 25
+    },
+    "pre_match_champion": {
+      "home": 0.7405,
+      "draw": 0.15023,
+      "away": 0.10928,
+      "over25": 0.58533,
+      "under25": 0.41467
+    },
+    "pre_match_source": "Dixon-Coles fold trained through 2020-21, validated on 2021-22; Ligue 1 2022-23 is out-of-sample",
+    "replay_index": 7,
+    "slug": "paris-sg-nantes-2023-03-04"
+  }
+]

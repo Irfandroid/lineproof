@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest-tmp/
+.ruff_cache/
+data/raw/
+data/processed/
+frontend/node_modules/
+frontend/dist/
+.superpowers/
+.env
+*.log
+.DS_Store
+
+*.egg-info/
+pipeline.log

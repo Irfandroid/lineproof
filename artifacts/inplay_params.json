@@ -1,0 +1,15 @@
+{
+  "state_multipliers": {
+    "home_lead_2plus": 1.0856,
+    "home_lead_1": 0.9997,
+    "draw": 0.9496,
+    "away_lead_1": 1.0282,
+    "away_lead_2plus": 1.0858
+  },
+  "red_card_attack": 0.65,
+  "red_card_opponent_boost": 1.25,
+  "suspension_minutes": 1.0,
+  "max_remaining_goals": 8,
+  "source_matches": 10706,
+  "base_second_half_goals": 1.5504
+}
