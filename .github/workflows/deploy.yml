@@ -10,6 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Build Space runtime bundle
+        run: python3 scripts/build_space_bundle.py
       - name: Check Hugging Face credentials
         id: hf
         env:
@@ -22,19 +34,17 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "HF_TOKEN secret or HF_SPACE_ID repository variable is not set; skipping Space deploy."
           fi
-      - name: Sync runtime files to Space
+      - name: Sync Gradio Space launcher and bundle
         if: steps.hf.outputs.enabled == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
         run: |
           git clone --depth 1 "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_ID}" space
-          rsync -a --delete \
-            --exclude '.git' --exclude 'data' --exclude '.venv' --exclude 'tests' --exclude 'docs' \
-            --exclude 'scripts' --exclude '.github' --exclude '.superpowers' \
-            --exclude '.pytest_cache' --exclude '.pytest-tmp' --exclude '*.log' --exclude '*.egg-info' \
-            --exclude 'frontend/node_modules' --exclude 'frontend/dist' \
-            ./ space/
+          cp hf_space/README.md space/README.md
+          cp hf_space/app.py space/app.py
+          cp hf_space/requirements.txt space/requirements.txt
+          cp hf_space/bundle.zip space/bundle.zip
           cd space
           git config user.email "actions@users.noreply.github.com"
           git config user.name "lineproof-deploy"
